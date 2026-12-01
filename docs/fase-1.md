@@ -8,14 +8,8 @@
 
 | Campo | Valor |
 |---|---|
-| Autor | **[[COMPLETAR: nombre completo]]** |
-| Código | **[[COMPLETAR: código de estudiante]]** |
-| Profesor | **[[COMPLETAR: nombre del profesor]]** |
-| Grupo | **[[COMPLETAR: grupo]]** |
-| Fecha | **[[COMPLETAR: fecha de entrega]]** |
+| Autor | Pedro Gómez |
 | Versión del documento | 1.0, diseño individual (fase I) |
-
-> 🟨🟨 **[ INSERTAR AQUÍ LA TABLA DE CONTENIDO, LA LISTA DE FIGURAS Y LA LISTA DE TABLAS QUE GENERA WORD ]** 🟨🟨
 
 ## Resumen
 
@@ -148,7 +142,7 @@ La Tabla 4 resume las operaciones que ofrece el servicio, con la semántica que 
 
 La Figura 1 muestra los casos de uso y la Tabla 5 los detalla. Las secuencias de carga, lectura, escritura y borrado que pide §4.1 del enunciado están en la sección 6, porque usan los RPC que define la sección 5.
 
-> 🟥🟥 **[ INSERTAR AQUÍ LA FIGURA 1 ]** · archivo: `docs/diagramas/01-casos-de-uso.png` 🟥🟥
+![Figura 1](diagramas/01-casos-de-uso.png)
 
 **Figura 1.** Diagrama de casos de uso de DFSha.
 
@@ -198,7 +192,7 @@ Si los bloques pasaran por el servidor de metadatos, ese servidor sería a la ve
 
 La Figura 2 muestra los componentes y sus interfaces.
 
-> 🟥🟥 **[ INSERTAR AQUÍ LA FIGURA 2 ]** · archivo: `docs/diagramas/02-componentes.png` 🟥🟥
+![Figura 2](diagramas/02-componentes.png)
 
 **Figura 2.** Diagrama de componentes. Las flechas continuas son el plano de datos y las discontinuas el plano de control.
 
@@ -272,7 +266,7 @@ El producto se despliega en el AWS Academy Learner Lab, en `us-east-1`, dentro d
 - **Cada rol en su instancia:** juntar servidor de metadatos y nodo de datos ahorraría instancias, pero una caída tumbaría dos roles a la vez (fallos correlacionados).
 - **El total es exactamente el tope del Learner Lab: 9 instancias en marcha a la vez** [8]. Las que pasan de 9 se terminan, así que el script de despliegue cuenta las instancias en marcha antes de lanzar ninguna. Las pruebas de concurrencia lanzan varios procesos cliente desde `client-1`.
 
-> 🟥🟥 **[ INSERTAR AQUÍ LA FIGURA 3 ]** · archivo: `docs/diagramas/03-despliegue.png` 🟥🟥
+![Figura 3](diagramas/03-despliegue.png)
 
 **Figura 3.** Diagrama de despliegue en AWS: instancias, contenedores, volúmenes, grupos de seguridad y bucket de copias de seguridad.
 
@@ -347,7 +341,7 @@ El tamaño de bloque es una decisión de **granularidad**. Con bloques pequeños
 
 **Ejemplo.** Un archivo de 1 GiB tiene 64 bloques y 192 réplicas, unas 38 por nodo de datos (≈ 614 MiB por nodo). Un archivo de 40 MiB tiene 3 bloques, de 16, 16 y 8 MiB (Figura 4).
 
-> 🟥🟥 **[ INSERTAR AQUÍ LA FIGURA 4 ]** · archivo: `docs/diagramas/04-particion.png` 🟥🟥
+![Figura 4](diagramas/04-particion.png)
 
 **Figura 4.** Partición de un archivo de 40 MiB en tres bloques y ubicación de sus réplicas. La réplica primaria, en gris oscuro, rota entre bloques consecutivos.
 
@@ -357,9 +351,9 @@ El tamaño de bloque es una decisión de **granularidad**. Con bloques pequeños
 
 El servidor de metadatos guarda todo lo necesario para encontrar y reconstruir un archivo, pero nunca su contenido. La Figura 5 muestra el modelo y la Tabla 13 describe cada entidad.
 
-> 🟥🟥 **[ INSERTAR AQUÍ LA FIGURA 5, parte 1 de 2: usuarios, espacio de nombres y versiones ]** · archivo: `docs/diagramas/05-modelo-metadatos-parte-1.png` 🟥🟥
+![Figura 5, parte 1 de 2](diagramas/05-modelo-metadatos-parte-1.png)
 
-> 🟥🟥 **[ INSERTAR AQUÍ LA FIGURA 5, parte 2 de 2: escrituras, bloques, réplicas y nodos ]** · archivo: `docs/diagramas/05-modelo-metadatos-parte-2.png` 🟥🟥
+![Figura 5, parte 2 de 2](diagramas/05-modelo-metadatos-parte-2.png)
 
 **Figura 5.** Modelo de los metadatos.
 
@@ -702,7 +696,7 @@ Esta sección describe las secuencias de carga, lectura, escritura y borrado que
 
 `put` es una escritura en modo reemplazo, o creación si el archivo no existe, sobre el archivo entero. La Figura 6 muestra la secuencia para un bloque; los demás bloques siguen el mismo camino en paralelo.
 
-> 🟥🟥 **[ INSERTAR AQUÍ LA FIGURA 6 ]** · archivo: `docs/diagramas/06-secuencia-carga.png` 🟥🟥
+![Figura 6](diagramas/06-secuencia-carga.png)
 
 **Figura 6.** Secuencia de carga de un archivo (`put`).
 
@@ -721,7 +715,7 @@ Si algo falla antes del paso 7, el archivo sigue en su versión anterior y los b
 
 `get` es una lectura completa. `read(h, offset, n)` lee solo los bloques que cubren el rango pedido. La Figura 7 muestra la secuencia.
 
-> 🟥🟥 **[ INSERTAR AQUÍ LA FIGURA 7 ]** · archivo: `docs/diagramas/07-secuencia-lectura.png` 🟥🟥
+![Figura 7](diagramas/07-secuencia-lectura.png)
 
 **Figura 7.** Secuencia de lectura de un archivo (`get` y `read`).
 
@@ -738,7 +732,7 @@ Si una lectura dura más de 10 min, los tokens caducan y el cliente pide otros c
 
 La Figura 8 muestra una modificación parcial, el caso más completo.
 
-> 🟥🟥 **[ INSERTAR AQUÍ LA FIGURA 8 ]** · archivo: `docs/diagramas/08-secuencia-escritura.png` 🟥🟥
+![Figura 8](diagramas/08-secuencia-escritura.png)
 
 **Figura 8.** Secuencia de una modificación parcial con copia en escritura.
 
@@ -754,7 +748,7 @@ La Figura 8 muestra una modificación parcial, el caso más completo.
 
 La Figura 9 muestra el borrado y la recolección de basura posterior.
 
-> 🟥🟥 **[ INSERTAR AQUÍ LA FIGURA 9 ]** · archivo: `docs/diagramas/09-secuencia-borrado.png` 🟥🟥
+![Figura 9](diagramas/09-secuencia-borrado.png)
 
 **Figura 9.** Secuencia de borrado de un archivo y recolección de basura.
 
@@ -921,7 +915,7 @@ Una escritura puede interrumpirse en cualquier punto: el cliente muere, un nodo 
 
 **Abortar.** Si el arrendamiento caduca o el cliente llama a `AbortFile`, la escritura en curso se descarta. Sus bloques quedan **huérfanos**: no pertenecen a ninguna versión viva, y la recolección de basura los borra (§9.3). La Figura 10 muestra los estados de una escritura.
 
-> 🟥🟥 **[ INSERTAR AQUÍ LA FIGURA 10 ]** · archivo: `docs/diagramas/10-estados-escritura.png` 🟥🟥
+![Figura 10](diagramas/10-estados-escritura.png)
 
 **Figura 10.** Estados de una escritura en curso.
 
@@ -945,7 +939,7 @@ Un disco puede corromper un bloque sin avisar (S2). Una réplica corrupta que na
 3. Cuando la réplica nueva está confirmada con su aviso de bloque recibido, se ordena borrar la corrupta.
 4. **Nunca se borra la última réplica de un bloque**, aunque esté corrupta. Si todas lo están, el bloque se da por perdido: las lecturas devuelven `DATA_LOSS` + `BLOCK_LOST` y queda registrado.
 
-> 🟥🟥 **[ INSERTAR AQUÍ LA FIGURA 11 ]** · archivo: `docs/diagramas/11-replica-corrupta.png` 🟥🟥
+![Figura 11](diagramas/11-replica-corrupta.png)
 
 **Figura 11.** Detección y corrección de una réplica corrupta.
 
@@ -1001,7 +995,7 @@ Cada nodo de datos envía un **latido** al líder de metadatos cada 3 s, con su 
 - **Sospechoso**, tras 9 s sin latido: deja de recibir escrituras nuevas, pero sus réplicas siguen en las ubicaciones.
 - **Caído**, a los 30 s: se quita de las ubicaciones y se re-replican sus bloques.
 
-> 🟥🟥 **[ INSERTAR AQUÍ LA FIGURA 12 ]** · archivo: `docs/diagramas/12-estados-nodo.png` 🟥🟥
+![Figura 12](diagramas/12-estados-nodo.png)
 
 **Figura 12.** Estados de un nodo de datos según sus latidos.
 
@@ -1029,7 +1023,7 @@ El estado de vida de cada nodo de datos depende de cuándo llegó su último lat
 - La condición de salida usa **los latidos**, no los informes de bloques, porque las ubicaciones ya están en el log replicado.
 - Hay un **tope de tiempo**, para que el sistema no quede en solo lectura para siempre si se perdió algún bloque.
 
-> 🟥🟥 **[ INSERTAR AQUÍ LA FIGURA 13 ]** · archivo: `docs/diagramas/13-modo-seguro.png` 🟥🟥
+![Figura 13](diagramas/13-modo-seguro.png)
 
 **Figura 13.** Modo seguro del líder de metadatos.
 
@@ -1073,7 +1067,7 @@ El experimento E9 mide este escenario (§12.2).
 
 RNF6 pide cifrado en tránsito y en reposo, autenticación, autorización y protección de las comunicaciones entre nodos. La Figura 14 resume dónde actúa cada mecanismo.
 
-> 🟥🟥 **[ INSERTAR AQUÍ LA FIGURA 14 ]** · archivo: `docs/diagramas/14-seguridad.png` 🟥🟥
+![Figura 14](diagramas/14-seguridad.png)
 
 **Figura 14.** Mecanismos de seguridad: TLS, TLS mutuo, tokens y cifrado de sobre.
 
@@ -1199,7 +1193,7 @@ Cada escenario de §4.2 del enunciado se analiza como un fallo o un conflicto pa
 
 **Situación.** Los procesos P1 y P2 abren `/datos.bin` y quieren modificar el bloque 3 a la vez (Figura 15).
 
-> 🟥🟥 **[ INSERTAR AQUÍ LA FIGURA 15 ]** · archivo: `docs/diagramas/15-escenario-concurrencia.png` 🟥🟥
+![Figura 15](diagramas/15-escenario-concurrencia.png)
 
 **Figura 15.** Escenario 1: dos procesos escriben el mismo bloque a la vez.
 
@@ -1223,7 +1217,7 @@ Cada escenario de §4.2 del enunciado se analiza como un fallo o un conflicto pa
 
 **Situación.** Se escribe un bloque asignado a `datanode-2` (primaria), `datanode-4` y `datanode-5`, y `datanode-5` está desconectado (Figura 16).
 
-> 🟥🟥 **[ INSERTAR AQUÍ LA FIGURA 16 ]** · archivo: `docs/diagramas/16-escenario-replica.png` 🟥🟥
+![Figura 16](diagramas/16-escenario-replica.png)
 
 **Figura 16.** Escenario 2: una réplica está desconectada durante una escritura.
 
@@ -1248,7 +1242,7 @@ Cada escenario de §4.2 del enunciado se analiza como un fallo o un conflicto pa
 
 **Situación.** La primaria `datanode-2` cae después de recibir 9 de los 16 MiB de un bloque (Figura 17).
 
-> 🟥🟥 **[ INSERTAR AQUÍ LA FIGURA 17 ]** · archivo: `docs/diagramas/17-escenario-fallo-parcial.png` 🟥🟥
+![Figura 17](diagramas/17-escenario-fallo-parcial.png)
 
 **Figura 17.** Escenario 3: un nodo falla después de recibir parte de un bloque.
 
@@ -1271,7 +1265,7 @@ Cada escenario de §4.2 del enunciado se analiza como un fallo o un conflicto pa
 
 **Situación.** El cliente solo se configura con `DFSHA_METADATA_ADDRS=metadata-1:50051,metadata-2:50051,metadata-3:50051` (Figura 18).
 
-> 🟥🟥 **[ INSERTAR AQUÍ LA FIGURA 18 ]** · archivo: `docs/diagramas/18-escenario-descubrimiento.png` 🟥🟥
+![Figura 18](diagramas/18-escenario-descubrimiento.png)
 
 **Figura 18.** Escenario 4: el cliente descubre dinámicamente la ubicación de los bloques.
 
