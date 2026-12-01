@@ -8,16 +8,10 @@
 
 | Campo | Valor |
 |---|---|
-| Autor | **[[COMPLETAR: nombre completo]]** |
-| Código | **[[COMPLETAR: código de estudiante]]** |
-| Profesor | **[[COMPLETAR: nombre del profesor]]** |
-| Grupo | **[[COMPLETAR: grupo]]** |
-| Fecha | **[[COMPLETAR: fecha de entrega]]** |
+| Autor | Pedro Gómez |
 | Versión del documento | 1.0, informe técnico final (fase II) |
 | Versión del sistema | `v0.13.2` |
 | Repositorio | https://github.com/pjg09/dfsha |
-
-> 🟨🟨 **[ INSERTAR AQUÍ LA TABLA DE CONTENIDO, LA LISTA DE FIGURAS Y LA LISTA DE TABLAS ]** 🟨🟨
 
 ## Resumen
 
@@ -69,7 +63,7 @@ La fase II se dividió en quince etapas, de la 0 (comprobar los supuestos de AWS
 
 La arquitectura es la de la fase I [2, §3]: un plano de control, los servidores de metadatos, que dice dónde está cada bloque, y un plano de datos, los nodos de datos, que guarda y transfiere los bloques. El cliente pide al líder de metadatos la ubicación de los bloques y después habla directamente con los nodos de datos, como en GFS y HDFS [6], [7]. La Figura 1 muestra los componentes tal como están en el código.
 
-> 🟥🟥 **[ INSERTAR AQUÍ LA FIGURA 1 ]** · archivo: `docs/diagramas/fase-2/01-arquitectura-implementada.png` 🟥🟥
+![Figura 1](../diagramas/fase-2/01-arquitectura-implementada.png)
 
 **Figura 1.** Componentes implementados. Las flechas continuas son el plano de datos y las discontinuas el plano de control. Todas las conexiones usan TLS mutuo.
 
@@ -189,7 +183,7 @@ Si un bloque falla, el cliente lo reserva de nuevo excluyendo los nodos que fall
 
 **Vigilante de inactividad (ADR 0047).** El plazo de 120 s de una transferencia limita su duración total, no su progreso. En E6 se vio que un nodo de datos congelado acepta la conexión y no responde, y que cada lectura de ese nodo esperaba los 120 s completos (§8.6). Desde la `v0.13.1`, cada lectura y cada escritura de bloque lleva un vigilante que se reinicia con cada mensaje y corta la llamada si pasan 10 s sin ninguno. Se descartó el keepalive de gRPC: solo vigila la conexión, exige configurar también los servidores y no se recomienda por debajo de un minuto [17].
 
-> 🟥🟥 **[ INSERTAR AQUÍ LA FIGURA 2 ]** · archivo: `docs/diagramas/fase-2/02-repeticion-de-bloque.png` 🟥🟥
+![Figura 2](../diagramas/fase-2/02-repeticion-de-bloque.png)
 
 **Figura 2.** Repetición de un bloque cuya primaria falla: el cliente lo reserva de nuevo excluyendo el nodo que falló (ADR 0044). Si la primaria está congelada, el vigilante de inactividad corta la llamada a los 10 s (ADR 0047).
 
@@ -209,7 +203,7 @@ El líder de los servidores de metadatos es el que tiene la clave `leader` de et
 2. **Ficha de cercado en las órdenes.** Las respuestas a los latidos llevan la época. Cada nodo de datos recuerda la mayor que ha visto y descarta las órdenes de una época menor, así que un líder depuesto no puede ordenar borrados ni re-replicaciones.
 3. **Renuncia anticipada.** Un líder que lleva 3,5 s sin renovar su arrendamiento, según su reloj monótono, deja de actuar como tal y responde `NODE_NOT_LEADER`, antes de que caduque la clave. No basta sola, porque una pausa del proceso puede saltarse la comprobación; por eso existen las dos anteriores.
 
-> 🟥🟥 **[ INSERTAR AQUÍ LA FIGURA 3 ]** · archivo: `docs/diagramas/fase-2/03-eleccion-y-cercado.png` 🟥🟥
+![Figura 3](../diagramas/fase-2/03-eleccion-y-cercado.png)
 
 **Figura 3.** Elección de un líder nuevo y cercado del anterior. Los números de época son de ejemplo.
 
@@ -253,7 +247,7 @@ La implementación sigue la sección 10 de la fase I, con los cambios del ADR 00
 
 La Figura 4 muestra el despliegue en el AWS Academy Learner Lab: tres servidores de metadatos en t3.small, cinco nodos de datos en t3.micro y un cliente en t3.small, todos en una zona de disponibilidad de `us-east-1`. Cada servidor de metadatos tiene un volumen EBS de 4 GiB para etcd, y cada nodo de datos uno de 10 GiB para sus bloques, todos cifrados.
 
-> 🟥🟥 **[ INSERTAR AQUÍ LA FIGURA 4 ]** · archivo: `docs/diagramas/fase-2/04-despliegue-implementado.png` 🟥🟥
+![Figura 4](../diagramas/fase-2/04-despliegue-implementado.png)
 
 **Figura 4.** Despliegue implementado en AWS: instancias, contenedores, volúmenes, grupos de seguridad, registro de imágenes y bucket de copias de seguridad.
 
@@ -375,7 +369,7 @@ Con un solo bloque (16 MiB) domina el coste fijo de abrir, arrendar, reservar y 
 
 La Figura 5 reúne los dos experimentos que debían mostrar la escalabilidad.
 
-> 🟥🟥 **[ INSERTAR AQUÍ LA FIGURA 5 ]** · archivo: `docs/diagramas/fase-2/05-tasa-de-transferencia.png` 🟥🟥
+![Figura 5](../diagramas/fase-2/05-tasa-de-transferencia.png)
 
 **Figura 5.** Tasa de transferencia mediana con un cliente y 3, 4 o 5 nodos de datos (E2), y tasa agregada con 1 a 8 clientes en `client-1` (E4).
 
@@ -391,7 +385,7 @@ Con W = 3, la escritura de un bloque de 16 MiB tarda unos 15 ms más que con W =
 
 ## 8.5 E5 · Tamaño de bloque
 
-> 🟥🟥 **[ INSERTAR AQUÍ LA FIGURA 6 ]** · archivo: `docs/diagramas/fase-2/06-tamano-de-bloque.png` 🟥🟥
+![Figura 6](../diagramas/fase-2/06-tamano-de-bloque.png)
 
 **Figura 6.** Tasa de transferencia con archivos de 1 GiB y latencia de una modificación parcial de 4 KiB, según el tamaño de bloque (E5).
 
@@ -407,7 +401,7 @@ Se tiró un nodo de datos mientras un cliente leía en bucle un archivo de 256 M
 
 **Nodo congelado.** Con la `v0.13.0`, la mediana de las lecturas era de 2,05 s, pero tres tardaron 120, 240 y 360 s: cada bloque leído del nodo congelado esperaba el plazo completo de 120 s, y un mismo `get` lo volvía a probar con otros bloques. La §11.4 de la fase I pide pasar a otra réplica cuando una no responde. Con el vigilante de inactividad de la `v0.13.1` (§5.2), la lectura más lenta bajó a 12,1 s: los 10 s del vigilante más la lectura desde otra réplica, una sola vez por `get` (Figura 7).
 
-> 🟥🟥 **[ INSERTAR AQUÍ LA FIGURA 7 ]** · archivo: `docs/diagramas/fase-2/07-lecturas-con-nodo-congelado.png` 🟥🟥
+![Figura 7](../diagramas/fase-2/07-lecturas-con-nodo-congelado.png)
 
 **Figura 7.** Duración de cada lectura de 256 MiB con un nodo de datos congelado, antes y después del vigilante de inactividad (E6, 5 repeticiones de cada versión).
 
@@ -432,7 +426,7 @@ Bajar el TTL acortaría la interrupción, pero también acercaría al umbral de 
 
 La seguridad no se puede desactivar en el código, así que E8 midió cada pieza por separado en `client-1` (ADR 0046). La Figura 8 las compara con el techo de un cliente.
 
-> 🟥🟥 **[ INSERTAR AQUÍ LA FIGURA 8 ]** · archivo: `docs/diagramas/fase-2/08-coste-de-la-seguridad.png` 🟥🟥
+![Figura 8](../diagramas/fase-2/08-coste-de-la-seguridad.png)
 
 **Figura 8.** Tasa de cada pieza de la seguridad medida por separado, frente al techo de unos 130 MB/s de un cliente en E1 (E8).
 
@@ -452,7 +446,7 @@ El líder no ordenó ninguna re-replicación ni ningún borrado en los seis arra
 
 La Figura 9 resume los tiempos de recuperación de E6, E7 y E9.
 
-> 🟥🟥 **[ INSERTAR AQUÍ LA FIGURA 9 ]** · archivo: `docs/diagramas/fase-2/09-tiempos-de-recuperacion.png` 🟥🟥
+![Figura 9](../diagramas/fase-2/09-tiempos-de-recuperacion.png)
 
 **Figura 9.** Tiempos de recuperación ante fallos: mediana de cada tramo en E9, E6 y E7.
 
